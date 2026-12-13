@@ -9,3 +9,54 @@
 .reveal{opacity:0;transform:translateY(16px);transition:.65s ease}.reveal.visible{opacity:1;transform:none}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
 @media(max-width:1000px){.nav{display:none;position:fixed;inset:var(--header) 0 0;background:var(--paper);padding:25px;flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav a{padding:14px}.menu-button{display:block}.brand-full{display:none}.brand{min-width:auto}.grid-4{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:repeat(2,1fr)}.workflow{grid-template-columns:repeat(2,1fr)}.workflow article{border-bottom:1px solid rgba(255,255,255,.15)}.bento .card{grid-column:span 6!important}}
 @media(max-width:720px){body{font-size:16px}.container{width:min(calc(100% - 28px),var(--container))}.section{padding:70px 0}.hero{min-height:720px}.hero-content{padding-bottom:54px}.hero h1{font-size:clamp(3.1rem,16vw,5.2rem)}.page-hero{padding:62px 0}.intro-grid,.profile,.contact-layout{grid-template-columns:1fr}.profile-visual{max-width:250px}.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.bento .card{grid-column:auto!important}.workflow{grid-template-columns:1fr}.workflow article{border-right:0}.publication{grid-template-columns:58px 1fr}.publication .external{grid-column:2}.project-meta{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.footer-grid{grid-template-columns:1fr;gap:32px}.footer-bottom{flex-direction:column}.actions{align-items:stretch}.actions .button{justify-content:center}.brand-name{font-size:1.15rem}}
+
+/* ORiGIN Lab: restrained visual and usability refinements, December 2026 */
+:focus-visible{outline:3px solid var(--amber-dark);outline-offset:4px}
+.hero{min-height:clamp(570px,82vh,800px);min-height:clamp(570px,82svh,800px)}
+.hero-content{max-width:var(--container);padding:clamp(72px,9vw,126px) 0 clamp(52px,7vw,90px)}
+.hero h1{font-size:clamp(3.4rem,8vw,6.5rem)}
+.hero-full{max-width:690px}
+.hero-description{max-width:640px;line-height:1.75}
+.hero:after{background:linear-gradient(90deg,rgba(8,31,25,.94),rgba(8,31,25,.70) 48%,rgba(8,31,25,.24)),linear-gradient(0deg,rgba(8,31,25,.68),transparent 65%)}
+.section{padding:clamp(60px,7vw,88px) 0}
+.section:not(.dark) .eyebrow{color:var(--amber-dark)}
+.section-head .eyebrow{margin-bottom:9px}
+.intro-grid .content-title{margin-bottom:18px}
+.card{border-radius:18px;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(8,31,25,.09)}
+.card .card-kicker{color:var(--amber-dark);margin-top:12px}
+.card-icon{border-radius:13px}
+.card-icon svg{display:block}
+.project-meta>div,.publication>div{min-width:0;overflow-wrap:anywhere}
+.text-link,.external{overflow-wrap:anywhere}
+.text-link:hover,.external:hover{text-decoration:underline;text-underline-offset:4px}
+.reveal{opacity:1;transform:none}
+.reveal-ready .reveal:not(.visible):not(:focus-within){opacity:0;transform:translateY(12px)}
+html.origin-reduce-motion .reveal-ready .reveal{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal-ready .reveal:not(.visible){opacity:1;transform:none}}
+@media(max-width:1120px){
+ .brand{min-width:auto}.brand-full{display:none}
+ .menu-button{display:block}
+ .nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);padding:18px 20px;flex-direction:column;align-items:stretch;max-height:calc(100vh - var(--header));max-height:calc(100dvh - var(--header));overflow:auto;border-bottom:1px solid var(--line);box-shadow:0 15px 28px rgba(8,31,25,.12);margin:0}
+ .nav.open{display:flex}
+ .nav a{padding:12px 14px}.nav .nav-cta{margin-left:0}
+}
+@media(max-width:720px){
+ .hero{min-height:0}
+ .hero-content{padding:clamp(68px,14vw,100px) 0 56px}
+ .hero h1{font-size:clamp(3rem,13vw,5.2rem)}
+ .hero-full{font-size:clamp(1.05rem,4.5vw,1.35rem);margin-top:18px}
+ .hero-description{font-size:1rem}
+ .hero .actions{gap:10px}
+ .hero .actions .button{flex:1 1 auto}
+ .section{padding:56px 0}
+ .section-head{gap:14px;margin-bottom:25px}
+ .intro-grid,.profile,.contact-layout{gap:26px}
+ .card,.fact-panel,.contact-card{padding:23px}
+ .news-card{padding:0}.news-card-body{padding:22px}
+ .publication{grid-template-columns:1fr;gap:7px;padding:20px 0}
+ .publication .external{grid-column:1}
+ .publication h3{font-size:1.08rem}
+ .pub-year{font-size:1.08rem}
+ .footer-full{overflow-wrap:anywhere}
+}

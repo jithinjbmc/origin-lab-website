@@ -36,3 +36,10 @@ html.origin-profile-tritanomaly{filter:url(#origin-tritanomaly)}
 html.origin-profile-achromatopsia{filter:url(#origin-achromatopsia)}
 html.origin-profile-achromatomaly{filter:url(#origin-achromatomaly)}
 @media(max-width:600px){.origin-access-widget{right:14px;bottom:14px}.origin-access-panel{width:min(300px,calc(100vw - 28px));right:14px;bottom:76px}}
+
+/* Preserve legibility in high contrast mode and on smaller screens. */
+.origin-access-panel[hidden]{display:none!important}
+.origin-access-panel{max-width:calc(100vw - 28px)}
+html.origin-high-contrast :is(h1,h2,h3,h4,.card p,.card-kicker,.publication p,.lede,.eyebrow,.role,.brand-name,.brand-full,.profile h2,.question,.footer-full,.footer-bottom,.nav a,.project-meta strong,.project-meta span,.news-date){color:#fff!important}
+html.origin-high-contrast .card-icon{color:#000!important;background:#fff!important}
+html.origin-high-contrast .origin-access-panel{background:#fff!important;color:#173f35!important}

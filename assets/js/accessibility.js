@@ -9,7 +9,7 @@
       const TOGGLE = document.getElementById('originAccessToggle');
       const PANEL  = document.getElementById('originAccessPanel');
       const CLOSE  = document.getElementById('originAccessClose');
-      if (!TOGGLE || !PANEL) return;
+      if (!TOGGLE || !PANEL || !CLOSE) return;
       const DEFAULTS = { fontScale:1, contrast:false, profile:'default', dyslexia:false, motion:false, cursor:false, highlight:false };
       let S = {...DEFAULTS};
       try { const s=JSON.parse(localStorage.getItem(STORE)); if(s) S={...DEFAULTS,...s}; } catch(_){}
@@ -57,7 +57,7 @@
       TOGGLE.addEventListener('click', () => PANEL.hidden ? openPanel() : closePanel());
       CLOSE.addEventListener('click', closePanel);
       document.addEventListener('keydown', e => { if(e.key==='Escape' && !PANEL.hidden) closePanel(); });
-      document.addEventListener('click', e => { if(!PANEL.hidden && !PANEL.contains(e.target) && e.target!==TOGGLE) closePanel(); });
+      document.addEventListener('click', e => { if(!PANEL.hidden && !PANEL.contains(e.target) && !TOGGLE.contains(e.target)) closePanel(); });
       document.getElementById('originFontIncrease')?.addEventListener('click', () => { S.fontScale=Math.min(+(S.fontScale+0.1).toFixed(1),1.6); apply(); });
       document.getElementById('originFontDecrease')?.addEventListener('click', () => { S.fontScale=Math.max(+(S.fontScale-0.1).toFixed(1),0.8); apply(); });
       document.getElementById('originFontReset')?.addEventListener('click',    () => { S.fontScale=1; apply(); });
