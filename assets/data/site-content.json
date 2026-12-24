@@ -140,10 +140,11 @@
   ],
   "projects": [
     {
+      "slug": "western-ghats-tyrannochthoniini",
       "title": "Integrative Revision of Western Ghats Tyrannochthoniini",
-      "status": "In press / ongoing synthesis",
+      "status": "Completed",
       "category": "Systematics",
-      "summary": "An integrative taxonomic and biogeographic revision combining morphology, molecular evidence and evolutionary analyses to resolve poorly known Western Ghats pseudoscorpion diversity.",
+      "summary": "An integrative taxonomic revision of Western Ghats pseudoscorpions combining field surveys, morphology, multilocus phylogenetics and biogeography. The research resulted in the description of two new genera and 14 new species.",
       "organisms": "Pseudoscorpiones: Tyrannochthoniini",
       "geography": "Western Ghats, India",
       "methods": [
@@ -151,49 +152,61 @@
         "Multilocus phylogenetics",
         "Species delimitation",
         "Historical biogeography"
-      ]
+      ],
+      "funding": "The Explorers Club; Systematics Research Fund (Linnean Society of London and The Systematics Association); The Rufford Foundation (first grant); IDEA WILD (equipment support); International Society of Arachnology (ISA); DAAD.",
+      "output": "Zoological Journal of the Linnean Society, 2026, 208(3), zlag165.",
+      "url": "https://doi.org/10.1093/zoolinnean/zlag165",
+      "link": "Read the published revision"
     },
     {
-      "title": "Multi-lineage UCE Phylogenomics in the Western Ghats",
-      "status": "Proposed research programme",
+      "slug": "korean-pseudoscorpion-genome",
+      "title": "Genome Sequencing and Reference Genome Assembly of Anchigarypus japonicus",
+      "status": "Completed",
       "category": "Genomics",
-      "summary": "A comparative framework designed to test whether different low-dispersal pseudoscorpion lineages preserve concordant geographic and evolutionary signals.",
-      "organisms": "Tyrannochthoniini, litter Atemnidae and Geogarypidae",
-      "geography": "Western Ghats, India",
+      "summary": "An international collaborative project focused on genome sequencing and the assembly of a reference genome for the East Asian pseudoscorpion Anchigarypus japonicus (Beier, 1952), in collaboration with Jeonbuk National University.",
+      "organisms": "Anchigarypus japonicus",
+      "geography": "Republic of Korea",
       "methods": [
-        "Ultraconserved elements",
-        "Species-tree inference",
-        "Divergence dating",
-        "Biogeographic modelling"
-      ]
+        "Genome sequencing",
+        "Genome assembly"
+      ],
+      "institution": "Jeonbuk National University, Republic of Korea",
+      "collaborators": "Dr. Sora Kim and Kyung-Hoon Jeong"
     },
     {
-      "title": "Comparative Tyrannochthonius Systematics",
-      "status": "Planned international collaboration",
-      "category": "Biogeography",
-      "summary": "Comparative study of North American and East Asian lineages using museum collections, morphology, molecular evidence and phylogenomic approaches.",
-      "organisms": "Tyrannochthonius and allied pseudoscorpions",
-      "geography": "North America and East Asia",
+      "slug": "north-american-tyrannochthoniini",
+      "title": "Integrative Systematics of North American Tyrannochthoniini",
+      "status": "Ongoing",
+      "category": "Systematics",
+      "summary": "A museum-based taxonomic and evolutionary study of North American Tyrannochthoniini, contributing to a broader generic revision of the tribe. Planned collection study and fresh specimen sampling will integrate morphological and molecular evidence.",
+      "organisms": "Pseudoscorpiones: Tyrannochthoniini",
+      "geography": "North America",
       "methods": [
         "Museum collections",
-        "Integrative taxonomy",
-        "UCE phylogenomics",
-        "Comparative biogeography"
-      ]
+        "Morphology",
+        "Molecular systematics",
+        "Field sampling"
+      ],
+      "funding": "American Museum of Natural History (AMNH) Collection Study Grant, awarded 2026.",
+      "output": "Museum collection study and field sampling planned for 2027."
     },
     {
-      "title": "Western Ghats Tarantula Conservation",
-      "status": "Conservation research programme",
+      "slug": "rufford-cryptic-endemics",
+      "title": "Unmasking Cryptic Endemics: Phylogenomics, Habitat Modelling, and Conservation Assessment of Pseudoscorpions Across the Western Ghats",
+      "status": "Ongoing",
       "category": "Conservation",
-      "summary": "Field-based research supporting distributional baselines, habitat documentation and conservation assessment for threatened and poorly known Western Ghats tarantulas.",
-      "organisms": "Theraphosidae",
-      "geography": "Southern Western Ghats, India",
+      "summary": "This project integrates molecular species delimitation, phylogenomics and habitat suitability modelling to identify overlooked pseudoscorpion diversity and inform conservation assessment in the Western Ghats. The work includes field inventories, IUCN Red List assessments and engagement with conservation practitioners.",
+      "organisms": "Leaf-litter pseudoscorpions (Pseudoscorpiones)",
+      "geography": "Western Ghats, India",
       "methods": [
-        "Burrow surveys",
-        "Habitat documentation",
-        "Camera trapping",
+        "DNA barcoding",
+        "Phylogenomics",
+        "Habitat modelling",
         "Conservation assessment"
-      ]
+      ],
+      "funding": "The Rufford Foundation — second Rufford Small Grant (54066-2), awarded 2026.",
+      "url": "https://www.rufford.org/projects/jithin-johnson/unmasking-cryptic-endemics-phylogenomics-habitat-modelling-and-conservation-assessment-of-pseudoscorpions-across-the-western-ghats/",
+      "link": "View the Rufford Foundation project"
     }
   ],
   "publications": [
