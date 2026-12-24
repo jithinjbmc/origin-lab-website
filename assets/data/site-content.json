@@ -154,9 +154,25 @@
         "Historical biogeography"
       ],
       "funding": "The Explorers Club; Systematics Research Fund (Linnean Society of London and The Systematics Association); The Rufford Foundation (first grant); IDEA WILD (equipment support); International Society of Arachnology (ISA); DAAD.",
-      "output": "Zoological Journal of the Linnean Society, 2026, 208(3), zlag165.",
+      "output": "Molecular Phylogenetics and Evolution, 2022, 175: 107495; Zoological Journal of the Linnean Society, 2026, 208(3), zlag165.",
       "url": "https://doi.org/10.1093/zoolinnean/zlag165",
-      "link": "Read the published revision"
+      "link": "Read the published revision",
+      "publications": [
+        {
+          "title": "Biogeographical and diversification analyses of Indian pseudoscorpions reveal the Western Ghats as museums of ancient biodiversity",
+          "journal": "Molecular Phylogenetics and Evolution 175: 107495",
+          "year": 2022,
+          "doi": "10.1016/j.ympev.2022.107495",
+          "url": "https://doi.org/10.1016/j.ympev.2022.107495"
+        },
+        {
+          "title": "Integrative taxonomic revision of Western Ghats Tyrannochthoniini",
+          "journal": "Zoological Journal of the Linnean Society 208(3): zlag165",
+          "year": 2026,
+          "doi": "10.1093/zoolinnean/zlag165",
+          "url": "https://doi.org/10.1093/zoolinnean/zlag165"
+        }
+      ]
     },
     {
       "slug": "korean-pseudoscorpion-genome",
