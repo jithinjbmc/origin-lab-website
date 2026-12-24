@@ -60,3 +60,19 @@ html.origin-reduce-motion .reveal-ready .reveal{opacity:1;transform:none}
  .pub-year{font-size:1.08rem}
  .footer-full{overflow-wrap:anywhere}
 }
+
+/* Approved ORiGIN Lab wordmark: frame only the artwork, retaining the untouched source.
+   Source 1672 × 941; safe crop x=41..1621, y=150..646. */
+:root{--header:92px}
+.site-header{background:#fefefe;backdrop-filter:none}
+.header-inner{gap:16px}
+.brand{flex:0 1 264px;width:264px;min-width:0;max-width:100%;gap:0}
+.brand-lockup{display:block;position:relative;aspect-ratio:1580 / 496;width:100%;overflow:hidden;background:#fefefe;flex:0 0 auto}
+.brand-lockup img{position:absolute;top:-30.241935%;left:-2.594937%;width:105.822785%;height:auto;max-width:none;display:block}
+.nav{flex:0 0 auto}
+.menu-button{flex:0 0 auto}
+.footer-brand{width:min(320px,100%);padding:8px 10px;border-radius:10px;background:#fefefe}
+.footer-brand .brand-lockup{width:100%;flex:1 1 auto}
+html.origin-high-contrast .brand-lockup{border-radius:4px}
+@media(max-width:1120px){.brand{flex:0 1 264px;min-width:0}.nav{flex:none}}
+@media(max-width:420px){.header-inner{gap:12px}.brand{flex:0 1 264px}.menu-button{padding:8px}}
