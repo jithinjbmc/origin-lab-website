@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ORiGIN Lab — Grant tracker sign-in</title>
+<meta name="robots" content="noindex,nofollow,noarchive"/>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1b16;color:#e8f0ec;min-height:100vh;display:grid;place-items:center;padding:20px}
+main{background:#123d32;border:1px solid #1e5a45;border-radius:16px;padding:36px;max-width:400px;width:100%}
+h1{font-size:1.35rem;color:#e1bd72;margin-bottom:8px}
+p{color:#b9d3c6;line-height:1.5;margin-bottom:22px}
+.btn{display:block;text-align:center;text-decoration:none;background:#c49345;color:#0d1b16;padding:12px 24px;border-radius:10px;font-weight:700}
+.btn:hover{background:#e1bd72}
+.btn:focus-visible,a:focus-visible{outline:3px solid #e8f0ec;outline-offset:3px}
+#status{font-size:.85rem;margin:14px 0 0;min-height:1.3em}
+.back{color:#9fc4b1;font-size:.85rem;display:inline-block;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Grant tracker</h1>
+  <p>Restricted to the lab administrator. Sign in with the lab's GitHub account.</p>
+  <a class="btn" href="https://origin-lab-backend.onrender.com/grants">Sign in with GitHub</a>
+  <p id="status" role="status">Waking the server. This can take up to a minute.</p>
+  <a class="back" href="/admin/">Back to admin</a>
+</main>
+<script>
+// No records are stored on this public site. The server checks the account before sending anything.
+fetch('https://origin-lab-backend.onrender.com/',{mode:'no-cors'})
+  .then(function(){document.getElementById('status').textContent='Server ready.';})
+  .catch(function(){document.getElementById('status').textContent='The server is not responding yet. You can still try signing in.';});
+</script>
+</body>
+</html>
