@@ -553,6 +553,47 @@ footer {
   * { transition: none !important; }
 }
 
+/* Skip link */
+.skip-link {
+  position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+}
+.skip-link:focus {
+  position: fixed; left: 16px; top: 16px; width: auto; height: auto; overflow: visible;
+  background: var(--black); color: var(--white); padding: 8px 16px; border-radius: 4px;
+  z-index: 10000; font-size: 0.9rem; font-weight: 600;
+}
+
+/* Mobile menu button */
+.menu-button {
+  display: none; flex-direction: column; justify-content: center; gap: 5px;
+  width: 40px; height: 40px; background: none; border: none; cursor: pointer;
+  padding: 8px; margin-left: auto;
+}
+.menu-button span {
+  display: block; width: 24px; height: 2px; background: currentColor;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.menu-button[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-button[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-button[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 768px) {
+  .menu-button { display: flex; }
+  .nav-links {
+    position: fixed; top: 0; right: -100%; bottom: 0; width: 75vw; max-width: 300px;
+    background: var(--black); flex-direction: column; padding: 80px 32px 32px;
+    gap: 24px; transition: right 0.3s ease; z-index: 999;
+  }
+  .nav-links.open { right: 0; }
+  .nav-links a { font-size: 1.1rem; color: var(--white) !important; }
+}
+
+/* Reveal on scroll */
+body.reveal-ready .reveal {
+  opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.5s ease;
+}
+body.reveal-ready .reveal.visible { opacity: 1; transform: none; }
+
 /* ===== ACCESSIBILITY WIDGET STYLES ===== */
 :root { --access-font-scale: 1; }
 html { font-size: calc(100% * var(--access-font-scale)); }
@@ -638,10 +679,12 @@ html.origin-profile-achromatomaly { filter:url(#origin-achromatomaly); }
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to main content</a>
+
 <!-- ── NAV ── -->
-<nav class="nav-light" id="main-nav">
+<nav class="nav-light" id="main-nav" aria-label="Main navigation">
   <a href="index.html" class="nav-brand">ORiGIN Lab</a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="nav-links">
     <li><a href="research/index.html">Research</a></li>
     <li><a href="projects/index.html">Projects</a></li>
     <li><a href="team/index.html">Team</a></li>
@@ -649,10 +692,13 @@ html.origin-profile-achromatomaly { filter:url(#origin-achromatomaly); }
     <li><a href="news-media/index.html">News</a></li>
     <li><a href="contact/index.html">Contact</a></li>
   </ul>
+  <button class="menu-button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <script>
-// Switch nav to dark text once hero scrolls away
+// Nav: switch to dark text when hero scrolls away
 const nav = document.getElementById('main-nav');
 const onScroll = () => {
   if (window.scrollY > window.innerHeight * 0.6) {
@@ -662,10 +708,36 @@ const onScroll = () => {
   }
 };
 window.addEventListener('scroll', onScroll, { passive: true });
+
+// Mobile menu
+const menuBtn = nav.querySelector('.menu-button');
+const navLinks = nav.querySelector('.nav-links');
+if (menuBtn && navLinks) {
+  const setMenu = (open, restoreFocus = false) => {
+    navLinks.classList.toggle('open', open);
+    document.body.classList.toggle('nav-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    if (restoreFocus) menuBtn.focus();
+  };
+  menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && navLinks.classList.contains('open')) setMenu(false, true); });
+  window.matchMedia('(min-width: 769px)').addEventListener?.('change', e => { if (e.matches) setMenu(false); });
+}
+
+// Reveal on scroll
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+  }), { threshold: 0.10 });
+  document.body.classList.add('reveal-ready');
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
 </script>
 
 <!-- ── HERO ── -->
-<section class="hero">
+<section class="hero" id="main">
   <div class="hero-bg"></div>
   <div class="hero-content">
     <p class="hero-eyeline">Bharata Mata College (Autonomous), Kochi</p>
@@ -771,7 +843,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
       <a href="publications/index.html" class="sh-link">View all</a>
     </div>
 
-    <div class="pub-entry">
+    <div class="pub-entry reveal">
       <span class="pub-year">2026</span>
       <div class="pub-text">
         <div class="pub-title">Ancient endemism in a global biodiversity hotspot: an integrative revision of Tyrannochthoniini pseudoscorpions of the Western Ghats</div>
@@ -782,7 +854,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
       </div>
     </div>
 
-    <div class="pub-entry">
+    <div class="pub-entry reveal">
       <span class="pub-year">2026</span>
       <div class="pub-text">
         <div class="pub-title">The Asian Dragon Puzzle: how multiple dispersal events have shaped the evolutionary history of East Asian <em>Allochthonius</em></div>
@@ -793,7 +865,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
       </div>
     </div>
 
-    <div class="pub-entry">
+    <div class="pub-entry reveal">
       <span class="pub-year">2026</span>
       <div class="pub-text">
         <div class="pub-title">A new species of <em>Mundochthonius</em> Chamberlin, 1929 (Pseudoscorpiones, Chthoniidae) from Tsushima Island, Japan</div>
@@ -804,7 +876,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
       </div>
     </div>
 
-    <div class="pub-entry">
+    <div class="pub-entry reveal">
       <span class="pub-year">2024</span>
       <div class="pub-text">
         <div class="pub-title">A new species of <em>Ditha</em> (Pseudoscorpiones, Chthoniidae, Tridenchthoniinae) from the Western Ghats of India</div>
@@ -815,7 +887,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
       </div>
     </div>
 
-    <div class="pub-entry">
+    <div class="pub-entry reveal">
       <span class="pub-year">2023</span>
       <div class="pub-text">
         <div class="pub-title">First record of the pseudoscorpion tribe Tyrannochthoniini Chamberlin, 1962 from mid-Cretaceous Burmese amber</div>
@@ -826,7 +898,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
       </div>
     </div>
 
-    <div class="pub-entry">
+    <div class="pub-entry reveal">
       <span class="pub-year">2022</span>
       <div class="pub-text">
         <div class="pub-title">Biogeographical and diversification analyses of Indian pseudoscorpions reveal the Western Ghats as museum and cradle of lineage diversity</div>
@@ -848,7 +920,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
   </div>
 
   <div class="project-pair">
-    <div class="project-entry">
+    <div class="project-entry reveal">
       <div class="project-status-line">
         <span class="dot"></span>
         Completed
@@ -866,7 +938,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
         <span class="project-tag">Western Ghats</span>
       </div>
     </div>
-    <div class="project-entry">
+    <div class="project-entry reveal">
       <div class="project-status-line">
         <span class="dot"></span>
         Completed
@@ -885,7 +957,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
   </div>
 
   <div class="project-pair">
-    <div class="project-entry">
+    <div class="project-entry reveal">
       <div class="project-status-line">
         <span class="dot active"></span>
         Ongoing
@@ -902,7 +974,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
         <span class="project-tag">North America</span>
       </div>
     </div>
-    <div class="project-entry">
+    <div class="project-entry reveal">
       <div class="project-status-line">
         <span class="dot active"></span>
         Ongoing
@@ -978,7 +1050,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
     <a href="news-media/index.html" class="sh-link">All news</a>
   </div>
 
-  <div class="news-date-col">
+  <div class="news-date-col reveal">
     <div class="news-date">Nov 2026</div>
     <div class="news-body">
       <div class="news-type">New publication</div>
@@ -988,7 +1060,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
     </div>
   </div>
 
-  <div class="news-date-col">
+  <div class="news-date-col reveal">
     <div class="news-date">Sep 2026</div>
     <div class="news-body">
       <div class="news-type">New publication</div>
@@ -998,7 +1070,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
     </div>
   </div>
 
-  <div class="news-date-col">
+  <div class="news-date-col reveal">
     <div class="news-date">Feb 2026</div>
     <div class="news-body">
       <div class="news-type">Fellowship</div>
@@ -1007,7 +1079,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
     </div>
   </div>
 
-  <div class="news-date-col">
+  <div class="news-date-col reveal">
     <div class="news-date">Jan 2026</div>
     <div class="news-body">
       <div class="news-type">Grant</div>
@@ -1016,7 +1088,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
     </div>
   </div>
 
-  <div class="news-date-col">
+  <div class="news-date-col reveal">
     <div class="news-date">2026</div>
     <div class="news-body">
       <div class="news-type">Conference</div>
